@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mohamed Mostafa Taha — Creative Designer & Visual Storyteller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Syne:wght@400;700;800&family=Permanent+Marker&family=Special+Elite&family=Cinzel:wght@400;700&family=Rubik:wght@300;400;700;900&family=Space+Mono&family=Abril+Fatface&display=swap"/>
+<style>
+/*===================================
+  GLOBAL RESET & BASE
+===================================*/
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:#060606;color:#f0ede8;font-family:'DM Sans',sans-serif;cursor:none;overflow-x:hidden}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.4;pointer-events:none;z-index:9998
+}
+
+/* CUSTOM CURSOR */
+#cursor{position:fixed;width:12px;height:12px;background:#fff;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,width .3s,height .3s,background .3s;mix-blend-mode:difference}
+#cursor-follower{position:fixed;width:40px;height:40px;border:1px solid rgba(255,255,255,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease,width .3s,height .3s,border-color .3s}
+body:hover #cursor{transform:translate(-50%,-50%) scale(1)}
+
+/*===================================
+  NAVIGATION
+===================================*/
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:28px 60px;
+  transition:background .4s,padding .4s;
+}
+nav.scrolled{background:rgba(6,6,6,.85);backdrop-filter:blur(20px);padding:18px 60px}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:4px;color:#fff;text-decoration:none}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:#fff}
+.nav-cta{font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#060606;background:#f0ede8;padding:10px 24px;text-decoration:none;transition:all .3s}
+.nav-cta:hover{background:transparent;color:#f0ede8;border:1px solid #f0ede8}
+.nav-cta{border:1px solid transparent}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:24px;height:1px;background:#fff;display:block;transition:.3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:#060606;z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:4px;color:#fff;text-decoration:none;opacity:.7;transition:.3s}
+.mobile-menu a:hover{opacity:1}
+
+/*===================================
+  HERO SECTION
+===================================*/
+#hero{
+  height:100vh;min-height:700px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;background:#060606
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%,#1a0f2e 0%,#060606 70%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-orb{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(130,80,255,.15) 0%,transparent 70%);
+  animation:orbFloat 8s ease-in-out infinite;
+}
+@keyframes orbFloat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+.hero-orb{left:50%;top:50%}
+
+.hero-tag{
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:30px;
+  animation:fadeUp 1s .2s both;
+}
+.hero-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(80px,14vw,200px);
+  line-height:.9;letter-spacing:-2px;
+  color:#fff;
+  animation:fadeUp 1s .4s both;
+  position:relative;z-index:1;
+}
+.hero-name span{
+  display:block;
+  background:linear-gradient(135deg,#fff 40%,rgba(255,255,255,.4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(18px,3vw,28px);
+  font-style:italic;color:rgba(255,255,255,.5);margin-top:20px;
+  animation:fadeUp 1s .6s both;
+}
+.hero-desc{
+  max-width:520px;margin:30px auto 0;
+  font-size:14px;line-height:1.8;color:rgba(255,255,255,.35);letter-spacing:.5px;
+  animation:fadeUp 1s .8s both;
+}
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  animation:fadeUp 1s 1s both;
+}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.4));animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.scroll-text{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+
+.hero-badges{
+  display:flex;gap:20px;margin-top:50px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp 1s .9s both;
+}
+.badge{
+  padding:8px 20px;border:1px solid rgba(255,255,255,.15);
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.4);border-radius:100px;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/*===================================
+  SECTION INTRO (project numbers)
+===================================*/
+.section-intro{
+  display:flex;align-items:center;gap:16px;margin-bottom:60px;
+  opacity:0;transform:translateY(20px);transition:all .8s ease;
+}
+.section-intro.visible{opacity:1;transform:none}
+.section-num{font-family:'Space Mono',monospace;font-size:11px;color:currentColor;opacity:.4}
+.section-divider{flex:1;height:1px;background:currentColor;opacity:.15;max-width:80px}
+.section-cat{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.5}
+
+/*===================================
+  PROJECT 1 — AL AHLY SABBOUR
+  LUXURY ARCHITECTURE — GOLD + NAVY
+===================================*/
+#p1{
+  min-height:100vh;background:#0b1629;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+}
+.p1-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(201,168,76,.08) 0%,transparent 60%);
+}
+.p1-lines{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(201,168,76,.06) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+.p1-content{padding:100px 80px;position:relative;z-index:2}
+.p1-num{font-family:'Bebas Neue',sans-serif;font-size:180px;line-height:1;color:rgba(201,168,76,.08);position:absolute;top:60px;left:60px;letter-spacing:-5px}
+.p1-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#c9a84c;margin-bottom:20px}
+.p1-title{
+  font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,58px);
+  line-height:1.15;color:#fff;margin-bottom:24px;font-weight:700;
+}
+.p1-title em{color:#c9a84c;font-style:normal}
+.p1-desc{font-size:15px;line-height:1.9;color:rgba(255,255,255,.45);margin-bottom:40px;max-width:440px}
+.p1-link{
+  display:inline-flex;align-items:center;gap:12px;
+  color:#c9a84c;font-size:12px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;
+  border-bottom:1px solid rgba(201,168,76,.3);padding-bottom:8px;
+  transition:all .3s;
+}
+.p1-link:hover{gap:20px;border-color:#c9a84c}
+.p1-img-wrap{
+  position:relative;height:100vh;overflow:hidden;
+}
+.p1-img-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,#0b1629 0%,transparent 30%);z-index:1;
+}
+.p1-img-wrap img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform .8s ease;filter:brightness(.7) sepia(.2)}
+#p1:hover .p1-img-wrap img{transform:scale(1)}
+.p1-ornament{
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  width:1px;height:120px;background:linear-gradient(to bottom,transparent,#c9a84c,transparent);
+  z-index:3;
+}
+.p1-ornament::before,.p1-ornament::after{
+  content:'';position:absolute;width:8px;height:8px;border:1px solid #c9a84c;
+  left:50%;transform:translateX(-50%);border-radius:50%;
+}
+.p1-ornament::before{top:-4px}
+.p1-ornament::after{bottom:-4px}
+
+/*===================================
+  PROJECT 2 — TIRING BUILDING
+  BRUTALIST ARCHITECTURE — CONCRETE
+===================================*/
+#p2{
+  min-height:100vh;background:#1c1c1c;position:relative;overflow:hidden;
+  padding:0;display:flex;flex-direction:column;
+}
+.p2-top{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.p2-img-col{position:relative;overflow:hidden;min-height:60vh}
+.p2-img-col img{width:100%;height:100%;object-fit:cover;filter:grayscale(.8) contrast(1.1);transition:filter .6s}
+#p2:hover .p2-img-col img{filter:grayscale(.2)}
+.p2-img-col::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 50%,#1c1c1c);
+}
+.p2-content{
+  padding:80px 70px;display:flex;flex-direction:column;justify-content:center;
+  border-left:1px solid rgba(255,255,255,.08);
+}
+.p2-giant{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,11vw,160px);
+  line-height:.85;letter-spacing:-3px;color:rgba(255,255,255,.06);
+  position:absolute;bottom:0;right:0;pointer-events:none;
+}
+.p2-cat{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:#8b8b8b;margin-bottom:30px}
+.p2-title{font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;color:#f5f0e8;line-height:1.1;margin-bottom:24px}
+.p2-desc{font-size:14px;line-height:1.9;color:#6b6b6b;max-width:380px;margin-bottom:40px}
+.p2-stat{display:flex;gap:40px;margin-bottom:40px}
+.p2-stat-item{border-left:2px solid rgba(255,255,255,.1);padding-left:16px}
+.p2-stat-item span:first-child{display:block;font-family:'Bebas Neue',sans-serif;font-size:36px;color:#f5f0e8}
+.p2-stat-item span:last-child{font-size:11px;letter-spacing:2px;color:#6b6b6b;text-transform:uppercase}
+.p2-btn{
+  display:inline-block;padding:16px 40px;background:#f5f0e8;color:#1c1c1c;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:12px;letter-spacing:3px;
+  text-transform:uppercase;text-decoration:none;transition:all .3s;align-self:flex-start;
+}
+.p2-btn:hover{background:transparent;color:#f5f0e8;border:1px solid #f5f0e8}
+.p2-btn{border:1px solid transparent}
+.p2-ticker{
+  background:#f5f0e8;color:#1c1c1c;padding:16px 0;overflow:hidden;
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:4px;white-space:nowrap;
+}
+.p2-ticker-inner{display:inline-block;animation:ticker 20s linear infinite}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/*===================================
+  PROJECT 3 — ARABIC COMICS
+  POP ART — YELLOW + BLACK + RED
+===================================*/
+#p3{
+  min-height:100vh;background:#ffd700;position:relative;overflow:hidden;
+  display:grid;place-items:center;
+}
+.p3-halftone{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(0,0,0,.15) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.p3-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  width:100%;min-height:100vh;position:relative;z-index:1;
+}
+.p3-left{
+  background:#000;padding:80px 70px;display:flex;flex-direction:column;justify-content:center;
+  clip-path:polygon(0 0,90% 0,100% 100%,0 100%);
+}
+.p3-speech{
+  position:relative;background:#ffd700;color:#000;padding:20px 24px;
+  font-family:'Permanent Marker',cursive;font-size:clamp(18px,2.5vw,28px);
+  margin-bottom:40px;display:inline-block;
+  clip-path:polygon(0 0,100% 0,100% 80%,60% 80%,50% 100%,40% 80%,0 80%);
+}
+.p3-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,110px);
+  line-height:.9;letter-spacing:-1px;color:#ffd700;margin-bottom:20px;
+}
+.p3-title .red{color:#e63c22}
+.p3-desc{color:rgba(255,215,0,.6);font-size:14px;line-height:1.8;max-width:360px;margin-bottom:40px}
+.p3-meta{display:flex;gap:20px;align-items:center}
+.p3-dot{width:8px;height:8px;background:#e63c22;border-radius:50%}
+.p3-meta-text{font-family:'Space Mono',monospace;font-size:11px;color:#ffd700;letter-spacing:2px}
+.p3-right{
+  position:relative;overflow:hidden;
+}
+.p3-right img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+#p3:hover .p3-right img{transform:scale(1.04)}
+.p3-right::before{
+  content:'POW!';position:absolute;z-index:2;
+  top:40px;right:40px;font-family:'Permanent Marker',cursive;
+  font-size:80px;color:#e63c22;transform:rotate(12deg);
+  text-shadow:4px 4px 0 #000;
+}
+.p3-right::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(0,0,0,.3),transparent);
+}
+.p3-bang{
+  position:absolute;bottom:40px;left:40px;z-index:3;
+  font-family:'Permanent Marker',cursive;font-size:36px;
+  background:#e63c22;color:#fff;padding:8px 20px;
+  transform:rotate(-3deg);
+}
+
+/*===================================
+  PROJECT 4 — NO COMMENT!
+  GLITCH / CYBER — PURPLE + NEON
+===================================*/
+#p4{
+  min-height:100vh;background:#09010f;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.p4-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 20% 80%,rgba(255,0,110,.12) 0%,transparent 50%),
+  radial-gradient(ellipse 50% 40% at 80% 20%,rgba(0,255,255,.08) 0%,transparent 50%);
+}
+.p4-scanlines{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(to bottom,transparent,transparent 2px,rgba(0,0,0,.1) 2px,rgba(0,0,0,.1) 4px);
+  pointer-events:none;
+}
+.p4-inner{
+  display:grid;grid-template-columns:1.2fr 1fr;gap:80px;
+  align-items:center;padding:100px 80px;max-width:1400px;margin:0 auto;width:100%;
+}
+.p4-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:#ff006e;margin-bottom:20px}
+.p4-title{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(48px,7vw,100px);
+  line-height:.9;color:#fff;margin-bottom:30px;
+  text-shadow:2px 0 #ff006e,-2px 0 #00ffff;
+}
+.p4-title.glitch{animation:glitch 3s infinite}
+@keyframes glitch{
+  0%,90%,100%{text-shadow:2px 0 #ff006e,-2px 0 #00ffff}
+  92%{text-shadow:-4px 0 #ff006e,4px 0 #00ffff;transform:translate(2px)}
+  94%{text-shadow:4px 0 #ff006e,-4px 0 #00ffff;transform:translate(-2px)}
+  96%{text-shadow:2px 0 #ff006e,-2px 0 #00ffff;transform:translate(0)}
+}
+.p4-desc{font-size:15px;line-height:1.9;color:rgba(255,255,255,.35);margin-bottom:40px;max-width:400px}
+.p4-tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.p4-tag{
+  padding:6px 16px;border:1px solid rgba(255,0,110,.3);
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;
+  color:#ff006e;
+}
+.p4-tag.cyan{border-color:rgba(0,255,255,.3);color:#00ffff}
+.p4-img-wrap{
+  position:relative;
+}
+.p4-img-wrap::before{
+  content:'';position:absolute;inset:-2px;
+  background:linear-gradient(45deg,#ff006e,#00ffff,#ff006e);
+  z-index:-1;animation:borderGlow 3s linear infinite;
+}
+@keyframes borderGlow{0%,100%{opacity:.6}50%{opacity:1}}
+.p4-img-wrap img{width:100%;display:block;filter:contrast(1.1) brightness(.9)}
+.p4-noise-overlay{
+  position:absolute;inset:0;mix-blend-mode:overlay;opacity:.3;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.p4-counter{
+  font-family:'Space Mono',monospace;font-size:11px;
+  color:rgba(0,255,255,.4);letter-spacing:2px;margin-bottom:20px;
+}
+
+/*===================================
+  PROJECT 5 — ARABIC RETRO COMIC
+  VINTAGE — CREAM + ORANGE + BROWN
+===================================*/
+#p5{
+  min-height:100vh;background:#f4e4c1;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1.2fr;align-items:stretch;
+}
+.p5-left{
+  padding:100px 70px;display:flex;flex-direction:column;justify-content:center;
+  position:relative;
+}
+.p5-texture{
+  position:absolute;inset:0;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+.p5-label{
+  font-family:'Special Elite',cursive;font-size:12px;letter-spacing:3px;
+  color:#6b3a2a;margin-bottom:16px;text-transform:uppercase;opacity:.7;
+}
+.p5-title{
+  font-family:'Abril Fatface',cursive;font-size:clamp(42px,6vw,80px);
+  color:#3d1c02;line-height:1.05;margin-bottom:24px;
+}
+.p5-stamp{
+  display:inline-block;border:3px solid #e8612e;color:#e8612e;
+  font-family:'Special Elite',cursive;font-size:14px;letter-spacing:3px;
+  padding:6px 16px;transform:rotate(-3deg);margin-bottom:28px;
+  text-transform:uppercase;
+}
+.p5-desc{
+  font-family:'Special Elite',cursive;font-size:14px;line-height:1.9;
+  color:#6b3a2a;max-width:380px;margin-bottom:40px;
+}
+.p5-line{
+  width:60px;height:3px;background:#e8612e;margin-bottom:30px;
+}
+.p5-right{
+  position:relative;overflow:hidden;
+  background:#3d1c02;
+}
+.p5-right::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(232,97,46,.2),transparent 70%);
+  z-index:1;
+}
+.p5-right img{width:100%;height:100%;object-fit:cover;filter:sepia(.5) contrast(1.1);transition:filter .6s;mix-blend-mode:luminosity}
+#p5:hover .p5-right img{filter:sepia(.1) contrast(1)}
+.p5-corner{
+  position:absolute;top:20px;left:20px;z-index:2;
+  font-family:'Special Elite',cursive;font-size:10px;letter-spacing:2px;
+  color:rgba(244,228,193,.5);border:1px solid rgba(244,228,193,.2);padding:6px 12px;
+}
+
+/*===================================
+  PROJECT 6 — HELWAN UNIVERSITY LOGO
+  PRECISION BRANDING — BLUE + WHITE
+===================================*/
+#p6{
+  min-height:100vh;background:#fff;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.p6-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#f8faff 0%,#fff 50%,#f0f4ff 100%);
+}
+.p6-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(30,58,138,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(30,58,138,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.p6-circle{
+  position:absolute;right:-200px;top:50%;transform:translateY(-50%);
+  width:700px;height:700px;border-radius:50%;
+  border:1px solid rgba(30,58,138,.06);
+}
+.p6-circle::before{
+  content:'';position:absolute;inset:60px;border-radius:50%;
+  border:1px solid rgba(30,58,138,.06);
+}
+.p6-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;padding:100px 80px;max-width:1400px;margin:0 auto;width:100%;
+  position:relative;z-index:1;
+}
+.p6-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#1e3a8a;margin-bottom:16px;opacity:.6}
+.p6-title{
+  font-family:'Cinzel',serif;font-size:clamp(36px,4.5vw,62px);
+  color:#0f172a;line-height:1.1;margin-bottom:24px;font-weight:700;
+}
+.p6-title span{color:#1e3a8a}
+.p6-desc{font-size:15px;line-height:1.9;color:#64748b;max-width:400px;margin-bottom:40px}
+.p6-rule{width:1px;height:60px;background:linear-gradient(to bottom,#1e3a8a,transparent);margin-bottom:30px}
+.p6-specs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+.p6-spec{border-top:1px solid rgba(30,58,138,.12);padding-top:16px}
+.p6-spec label{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#94a3b8;margin-bottom:6px}
+.p6-spec span{font-family:'Cinzel',serif;font-size:14px;color:#1e3a8a}
+.p6-img{border:1px solid rgba(30,58,138,.08);overflow:hidden;position:relative}
+.p6-img img{width:100%;display:block;filter:contrast(1.05)}
+.p6-img::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom right,rgba(255,255,255,.1),transparent);
+  pointer-events:none;z-index:1;
+}
+
+/*===================================
+  PROJECT 7 — LOCAL BRAND FARAH
+  WARM EARTHY — TERRACOTTA + ROSE
+===================================*/
+#p7{
+  min-height:100vh;background:#f5deb3;position:relative;overflow:hidden;
+}
+.p7-bg-shape{
+  position:absolute;top:-100px;right:-100px;width:600px;height:600px;
+  background:radial-gradient(circle,#e8a598 0%,transparent 70%);opacity:.5;
+}
+.p7-inner{
+  display:grid;grid-template-columns:1.2fr 1fr;min-height:100vh;
+}
+.p7-content{
+  padding:100px 80px;display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:1;
+}
+.p7-label{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;
+  color:#c06c42;margin-bottom:20px;
+}
+.p7-title{
+  font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,68px);
+  line-height:1.1;color:#3d1c02;margin-bottom:20px;font-weight:700;
+}
+.p7-arabic{
+  font-size:clamp(32px,5vw,60px);font-family:'Playfair Display',serif;
+  color:#c06c42;direction:rtl;display:block;
+}
+.p7-desc{font-size:15px;line-height:1.9;color:#7c5c42;max-width:400px;margin-bottom:40px}
+.p7-services{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.p7-service{
+  padding:8px 20px;background:rgba(192,108,66,.12);
+  border:1px solid rgba(192,108,66,.25);border-radius:100px;
+  font-size:12px;color:#c06c42;letter-spacing:1px;
+}
+.p7-img-col{position:relative;overflow:hidden;background:#c06c42}
+.p7-img-col img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:brightness(1.1)}
+.p7-img-col::before{
+  content:'فرح';position:absolute;bottom:40px;left:40px;z-index:2;
+  font-family:'Playfair Display',serif;font-size:100px;color:rgba(245,222,179,.15);
+  direction:rtl;
+}
+
+/*===================================
+  PROJECT 8 — PERFUMES AL ASEEL
+  LUXURY OUD — BLACK + GOLD + AMBER
+===================================*/
+#p8{
+  min-height:100vh;background:#0a0a0a;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.p8-left{
+  position:relative;overflow:hidden;
+}
+.p8-left img{width:100%;height:100%;object-fit:cover;filter:brightness(.6)}
+.p8-left::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,transparent,#0a0a0a),
+  linear-gradient(to top,#0a0a0a,transparent 30%);
+}
+.p8-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(184,134,11,.15) 0%,transparent 70%);
+  z-index:1;
+}
+.p8-right{
+  padding:100px 80px;display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:1;
+}
+.p8-ornament{
+  width:40px;height:1px;background:linear-gradient(to right,#b8860b,transparent);
+  margin-bottom:30px;
+}
+.p8-label{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:16px;color:#b8860b;margin-bottom:20px;letter-spacing:1px;
+}
+.p8-title{
+  font-family:'Playfair Display',serif;font-size:clamp(36px,4.5vw,64px);
+  color:#f0e6c8;line-height:1.1;margin-bottom:8px;font-weight:700;
+}
+.p8-arabic{
+  font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,52px);
+  color:rgba(184,134,11,.6);direction:rtl;display:block;margin-bottom:30px;
+}
+.p8-desc{font-size:15px;line-height:1.9;color:rgba(240,230,200,.4);max-width:380px;margin-bottom:50px}
+.p8-divider{
+  width:100%;height:1px;
+  background:linear-gradient(to right,transparent,rgba(184,134,11,.4),transparent);
+  margin-bottom:40px;
+}
+.p8-cta{
+  display:inline-flex;align-items:center;gap:16px;
+  font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;
+  color:#b8860b;text-decoration:none;transition:gap .3s;
+}
+.p8-cta:hover{gap:24px}
+.p8-cta-line{width:40px;height:1px;background:#b8860b;transition:width .3s}
+.p8-cta:hover .p8-cta-line{width:60px}
+.p8-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.p8-particle{
+  position:absolute;width:2px;height:2px;background:#b8860b;border-radius:50%;
+  animation:float var(--d,8s) ease-in-out infinite;
+  left:var(--x,50%);top:var(--y,50%);opacity:.4;
+}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.5)}}
+
+/*===================================
+  PROJECT 9 — OLD ARABIC NOVEL
+  LITERARY — PARCHMENT + BURGUNDY
+===================================*/
+#p9{
+  min-height:100vh;background:#f0e6d3;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.p9-bg{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  opacity:.8;
+}
+.p9-left{
+  padding:100px 80px;display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(61,28,2,.08);position:relative;z-index:1;
+}
+.p9-chapter{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:14px;color:#722f37;letter-spacing:2px;margin-bottom:30px;
+}
+.p9-title{
+  font-family:'Playfair Display',serif;font-size:clamp(36px,4.5vw,60px);
+  color:#3d1c02;line-height:1.15;margin-bottom:24px;font-weight:400;
+}
+.p9-title em{font-weight:700;font-style:italic;color:#722f37}
+.p9-quote{
+  font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;
+  color:#5a3a2a;line-height:1.7;margin-bottom:30px;
+  border-left:2px solid #722f37;padding-left:24px;
+}
+.p9-desc{font-size:14px;line-height:1.9;color:#7c5c42;margin-bottom:40px}
+.p9-right{position:relative;overflow:hidden;background:#3d1c02}
+.p9-right img{width:100%;height:100%;object-fit:cover;filter:sepia(.7) brightness(.75)}
+.p9-right::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(61,28,2,.8),transparent 40%);
+}
+.p9-caption{
+  position:absolute;bottom:40px;left:40px;right:40px;z-index:2;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:14px;color:rgba(240,230,211,.6);letter-spacing:1px;
+}
+
+/*===================================
+  PROJECT 10 — VODAFONE CAMPAIGN
+  KINETIC — RED + BLACK + WHITE
+===================================*/
+#p10{
+  min-height:100vh;background:#e60000;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.p10-bg-block{
+  position:absolute;right:0;top:0;bottom:0;width:55%;
+  background:#000;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);
+}
+.p10-inner{
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  width:100%;padding:100px 80px;position:relative;z-index:1;
+  gap:80px;
+}
+.p10-left{position:relative}
+.p10-big-r{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(180px,25vw,320px);
+  line-height:.85;color:rgba(255,255,255,.07);
+  position:absolute;top:-60px;left:-40px;pointer-events:none;
+}
+.p10-label{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;
+  color:rgba(255,255,255,.5);margin-bottom:20px;text-transform:uppercase;
+}
+.p10-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,9vw,130px);
+  line-height:.85;letter-spacing:-1px;color:#fff;margin-bottom:30px;
+}
+.p10-desc{font-size:15px;line-height:1.8;color:rgba(255,255,255,.6);max-width:360px;margin-bottom:40px}
+.p10-btn{
+  display:inline-block;padding:16px 40px;background:#fff;color:#e60000;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:13px;letter-spacing:3px;
+  text-transform:uppercase;text-decoration:none;transition:all .3s;
+}
+.p10-btn:hover{background:transparent;color:#fff;border:2px solid #fff}
+.p10-btn{border:2px solid transparent}
+.p10-right{position:relative;overflow:hidden}
+.p10-right img{width:100%;display:block;filter:contrast(1.05)}
+.p10-right::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent,rgba(0,0,0,.4));
+  z-index:1;pointer-events:none;
+}
+.p10-kinetic{
+  position:absolute;left:-40px;top:50%;transform:translateY(-50%);
+  width:80px;height:2px;background:#fff;z-index:2;
+}
+
+/*===================================
+  ABOUT SECTION
+===================================*/
+#about{
+  min-height:100vh;background:#060606;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.about-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 40% 60% at 80% 50%,rgba(80,40,160,.1) 0%,transparent 60%);
+}
+.about-inner{
+  display:grid;grid-template-columns:1fr 1.4fr;gap:100px;
+  align-items:center;padding:100px 80px;max-width:1400px;margin:0 auto;width:100%;
+  position:relative;z-index:1;
+}
+.about-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:30px}
+.about-title{
+  font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,70px);
+  color:#fff;line-height:1.1;margin-bottom:0;
+}
+.about-title em{font-style:italic;color:rgba(255,255,255,.4)}
+.about-line{width:60px;height:1px;background:rgba(255,255,255,.2);margin:40px 0}
+.about-text{font-size:16px;line-height:1.9;color:rgba(255,255,255,.5);margin-bottom:30px}
+.about-text strong{color:rgba(255,255,255,.8);font-weight:500}
+.about-skills{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:50px}
+.about-skill{
+  padding:8px 20px;border:1px solid rgba(255,255,255,.1);
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.4);transition:all .3s;
+}
+.about-skill:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.about-num{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(120px,18vw,250px);
+  line-height:.85;color:rgba(255,255,255,.03);
+  position:absolute;top:50%;right:60px;transform:translateY(-50%);
+  pointer-events:none;
+}
+
+/*===================================
+  CONTACT SECTION
+===================================*/
+#contact{
+  min-height:80vh;background:#0d0d0d;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  border-top:1px solid rgba(255,255,255,.04);
+}
+.contact-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 60% at 50% 100%,rgba(130,80,255,.08) 0%,transparent 60%);
+}
+.contact-inner{
+  text-align:center;padding:100px 40px;max-width:900px;margin:0 auto;width:100%;
+  position:relative;z-index:1;
+}
+.contact-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:30px}
+.contact-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,12vw,160px);
+  line-height:.85;letter-spacing:-2px;color:#fff;margin-bottom:40px;
+}
+.contact-sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:22px;color:rgba(255,255,255,.4);margin-bottom:60px;
+}
+.contact-ctas{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:80px}
+.cta-primary{
+  display:inline-block;padding:18px 50px;background:#fff;color:#060606;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:13px;letter-spacing:3px;
+  text-transform:uppercase;text-decoration:none;transition:all .3s;
+}
+.cta-primary:hover{background:transparent;color:#fff;border-color:#fff}
+.cta-primary{border:2px solid transparent}
+.cta-secondary{
+  display:inline-block;padding:18px 50px;border:2px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.5);font-family:'Syne',sans-serif;font-weight:700;font-size:13px;
+  letter-spacing:3px;text-transform:uppercase;text-decoration:none;transition:all .3s;
+}
+.cta-secondary:hover{border-color:#fff;color:#fff}
+.contact-info{display:flex;gap:60px;justify-content:center;flex-wrap:wrap}
+.contact-item label{
+  display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,.25);margin-bottom:8px;
+}
+.contact-item span{font-size:16px;color:rgba(255,255,255,.7)}
+
+/*===================================
+  FOOTER
+===================================*/
+footer{
+  background:#060606;padding:40px 80px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,.04);flex-wrap:wrap;gap:20px;
+}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:rgba(255,255,255,.2)}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.2);letter-spacing:1px}
+.footer-socials{display:flex;gap:24px}
+.footer-socials a{font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.2);text-decoration:none;transition:color .3s;text-transform:uppercase}
+.footer-socials a:hover{color:rgba(255,255,255,.7)}
+
+/*===================================
+  SCROLL ANIMATIONS
+===================================*/
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .9s ease,transform .9s ease}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal-right.visible{opacity:1;transform:none}
+
+/*===================================
+  RESPONSIVE
+===================================*/
+@media(max-width:900px){
+  nav{padding:20px 30px}
+  nav.scrolled{padding:16px 30px}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  
+  #p1,#p2 .p2-top,#p3 .p3-inner,#p4 .p4-inner,#p5,#p6 .p6-inner,
+  #p7 .p7-inner,#p8,#p9,#p10 .p10-inner,
+  .about-inner{
+    grid-template-columns:1fr!important;
+  }
+  
+  .p1-img-wrap,.p2-img-col,.p3-right,.p5-right,.p7-img-col,
+  .p8-left,.p9-right,.p10-right{min-height:320px;max-height:50vh}
+  
+  .p1-content,.p2-content,.p3-left,.p5-left,.p6-inner,.p7-content,
+  .p8-right,.p9-left,.p10-left{padding:60px 30px}
+  
+  .p4-inner{padding:60px 30px;gap:40px}
+  .about-inner{padding:60px 30px;gap:60px}
+  .contact-inner{padding:80px 30px}
+  footer{padding:30px;flex-direction:column;text-align:center}
+  
+  .p3-left{clip-path:none}
+  .p10-bg-block{display:none}
+  #p10{background:#000}
+  .p10-title,.p10-desc,.p10-btn{color:#fff}
+  .p10-label{color:rgba(255,255,255,.5)}
+  
+  .hero-name{font-size:clamp(60px,18vw,120px)}
+  .p2-giant{display:none}
+  .about-num{display:none}
+  .p1-ornament{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-follower"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">RISH ×</a>
+  <ul class="nav-links">
+    <li><a href="#p1">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:01220055673" class="nav-cta">Hire Me</a>
+  <div class="hamburger" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#p1" onclick="closeMobile()">Work</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="tel:01220055673" onclick="closeMobile()">+20 122 005 5673</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  
+  <p class="hero-tag">Visual Storyteller · Cairo, Egypt</p>
+  <h1 class="hero-name">
+    <span>Mohamed</span>
+    <span>Mostafa</span>
+  </h1>
+  <p class="hero-subtitle">Graphic Designer · Digital Artist · Brand Architect</p>
+  <p class="hero-desc">I transform ideas into visual experiences — from bold brand identities to cinematic digital illustrations that leave a mark.</p>
+  
+  <div class="hero-badges">
+    <span class="badge">Logo Design</span>
+    <span class="badge">Branding</span>
+    <span class="badge">Digital Art</span>
+    <span class="badge">Visual Storytelling</span>
+    <span class="badge">Comics</span>
+  </div>
+  
+  <div class="hero-scroll">
+    <span class="scroll-text">Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 1: AL AHLY SABBOUR ===== -->
+<section id="p1">
+  <div class="p1-bg"></div>
+  <div class="p1-lines"></div>
+  <div class="p1-num">01</div>
+  
+  <div class="p1-content reveal-left">
+    <div class="section-intro visible" style="color:#c9a84c">
+      <span class="section-num">01 / 10</span>
+      <div class="section-divider"></div>
+      <span class="section-cat">Real Estate · Branding</span>
+    </div>
+    <p class="p1-tag">Al Ahly Sabbour Development</p>
+    <h2 class="p1-title">Where <em>Luxury</em><br/>Meets Architecture</h2>
+    <p class="p1-desc">A premium visual identity crafted for one of Egypt's most prestigious real estate developers. Every detail designed to convey trust, elegance, and distinction in a highly competitive market.</p>
+    <a href="https://www.behance.net/gallery/232209545/Al-Ahly-Sabbour-Development" target="_blank" class="p1-link">
+      View Project <span>→</span>
+    </a>
+  </div>
+  
+  <div class="p1-img-wrap reveal-right">
+    <img src="https://mir-s3-cdn-cf.behance.net/projects/404/24f79a232209545.Y3JvcCwyMTg0LDE3MDgsMjEwLDEwNTk.jpg" alt="Al Ahly Sabbour Development"/>
+  </div>
+  <div class="p1-ornament"></div>
+</section>
+
+<!-- ===== PROJECT 2: TIRING BUILDING ===== -->
+<section id="p2">
+  <div class="p2-top">
+    <div class="p2-img-col reveal-left">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/9ce933232103333.Y3JvcCwyNzg0LDIxNzcsMCww.jpg" alt="Tiring Building"/>
+    </div>
+    <div class="p2-content reveal-right">
+      <div class="section-intro visible" style="color:#8b8b8b">
+        <span class="section-num">02 / 10</span>
+        <div class="section-divider"></div>
+        <span class="section-cat">Architecture · Identity</span>
+      </div>
+      <p class="p2-cat">TIRING BUILDING</p>
+      <h2 class="p2-title">Concrete<br/>Poetry in<br/>Design</h2>
+      <div class="p2-stat">
+        <div class="p2-stat-item">
+          <span>2024</span>
+          <span>Year</span>
+        </div>
+        <div class="p2-stat-item">
+          <span>Architecture</span>
+          <span>Category</span>
+        </div>
+      </div>
+      <p class="p2-desc">A powerful visual study of one of Cairo's iconic brutalist structures — translated into a bold graphic language that honors the raw strength of concrete and steel.</p>
+      <a href="https://www.behance.net/gallery/232103333/Tiring-Building" target="_blank" class="p2-btn">View Project</a>
+    </div>
+  </div>
+  <div class="p2-giant">TIRING</div>
+  <div class="p2-ticker">
+    <div class="p2-ticker-inner">
+      &nbsp;ARCHITECTURE&nbsp;·&nbsp;DESIGN&nbsp;·&nbsp;BRUTALISM&nbsp;·&nbsp;CAIRO&nbsp;·&nbsp;CONCRETE&nbsp;·&nbsp;IDENTITY&nbsp;·&nbsp;ARCHITECTURE&nbsp;·&nbsp;DESIGN&nbsp;·&nbsp;BRUTALISM&nbsp;·&nbsp;CAIRO&nbsp;·&nbsp;CONCRETE&nbsp;·&nbsp;IDENTITY&nbsp;·&nbsp;ARCHITECTURE&nbsp;·&nbsp;DESIGN&nbsp;·&nbsp;BRUTALISM&nbsp;·&nbsp;CAIRO&nbsp;·&nbsp;CONCRETE&nbsp;·&nbsp;IDENTITY&nbsp;·&nbsp;
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 3: ARABIC COMICS ===== -->
+<section id="p3">
+  <div class="p3-halftone"></div>
+  <div class="p3-inner">
+    <div class="p3-left reveal-left">
+      <div class="section-intro visible" style="color:#ffd700">
+        <span class="section-num">03 / 10</span>
+        <div class="section-divider"></div>
+        <span class="section-cat">Comics · Illustration</span>
+      </div>
+      <div class="p3-speech">اشتغل و انتا ساكت!</div>
+      <h2 class="p3-title"><span class="red">Arabic</span><br/>Comics<br/>Design</h2>
+      <p class="p3-desc">Bold Arabic storytelling meets pop-art energy. A comic series that captures real-life workplace humor through expressive illustration and punchy visual language.</p>
+      <div class="p3-meta">
+        <div class="p3-dot"></div>
+        <span class="p3-meta-text">ILLUSTRATION · 2024</span>
+      </div>
+    </div>
+    <div class="p3-right reveal-right">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/01c05c232098325.Y3JvcCwxOTE2LDE0OTksMzE3LDA.jpg" alt="Arabic Comics"/>
+      <div class="p3-bang">
+        <a href="https://www.behance.net/gallery/232098325/" target="_blank" style="color:#fff;text-decoration:none;font-family:'Permanent Marker',cursive;">VIEW →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 4: NO COMMENT! ===== -->
+<section id="p4">
+  <div class="p4-bg"></div>
+  <div class="p4-scanlines"></div>
+  <div class="p4-inner">
+    <div class="reveal-left">
+      <div class="section-intro visible" style="color:#ff006e">
+        <span class="section-num">04 / 10</span>
+        <div class="section-divider"></div>
+        <span class="section-cat">Digital Art · Expression</span>
+      </div>
+      <p class="p4-label">SYSTEM ERROR: WORDS NOT FOUND</p>
+      <p class="p4-counter">[FILE_04 // NO_COMMENT.EXE]</p>
+      <h2 class="p4-title glitch">NO<br/>COMMENT<br/>!</h2>
+      <p class="p4-desc">When words fail, visuals speak louder. A raw, unfiltered digital art series that challenges the viewer to feel before they think.</p>
+      <div class="p4-tags">
+        <span class="p4-tag">DIGITAL ART</span>
+        <span class="p4-tag cyan">EXPERIMENTAL</span>
+        <span class="p4-tag">VISUAL NOISE</span>
+        <span class="p4-tag cyan">2024</span>
+      </div>
+      <a href="https://www.behance.net/gallery/232095329/no-comment-" target="_blank" style="display:inline-flex;align-items:center;gap:12px;color:#ff006e;text-decoration:none;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;border-bottom:1px solid rgba(255,0,110,.3);padding-bottom:8px;">ACCESS FILE →</a>
+    </div>
+    <div class="reveal-right">
+      <div class="p4-img-wrap">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/ebf5b6232095329.Y3JvcCwxNDg4LDExNjMsMCwxNjI.jpg" alt="No Comment"/>
+        <div class="p4-noise-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 5: ARABIC RETRO COMIC ===== -->
+<section id="p5">
+  <div class="p5-left reveal-left">
+    <div class="p5-texture"></div>
+    <div style="position:relative;z-index:1">
+      <div class="section-intro visible" style="color:#6b3a2a">
+        <span class="section-num">05 / 10</span>
+        <div class="section-divider"></div>
+        <span class="section-cat">Retro · Illustration</span>
+      </div>
+      <p class="p5-label">Vintage Arabic Art</p>
+      <div class="p5-stamp">RETRO EDITION</div>
+      <h2 class="p5-title">Arabic Retro<br/>Comic Poster</h2>
+      <div class="p5-line"></div>
+      <p class="p5-desc">A nostalgic trip into the golden age of Arabic print — vintage aesthetics, warm paper textures, and bold storytelling that bridges past and present.</p>
+      <a href="https://www.behance.net/gallery/232092587/Arabic-Retro-Comic-Poster" target="_blank" style="display:inline-flex;align-items:center;gap:12px;color:#6b3a2a;text-decoration:none;font-family:'Special Elite',cursive;font-size:13px;border-bottom:2px solid #e8612e;padding-bottom:8px;">View the Poster →</a>
+    </div>
+  </div>
+  <div class="p5-right reveal-right">
+    <span class="p5-corner">CAIRO, 2024</span>
+    <img src="https://mir-s3-cdn-cf.behance.net/projects/404/54d216232092587.Y3JvcCwxNDg4LDExNjMsMCwzOTA.png" alt="Arabic Retro Comic"/>
+  </div>
+</section>
+
+<!-- ===== PROJECT 6: HELWAN UNIVERSITY LOGO ===== -->
+<section id="p6">
+  <div class="p6-bg"></div>
+  <div class="p6-grid"></div>
+  <div class="p6-circle"></div>
+  <div class="p6-inner">
+    <div class="reveal-left">
+      <div class="section-intro visible" style="color:#1e3a8a">
+        <span class="section-num">06 / 10</span>
+        <div class="section-divider"></div>
+        <span class="section-cat">Logo Design · Branding</span>
+      </div>
+      <p class="p6-label">Identity Redesign</p>
+      <div class="p6-rule"></div>
+      <h2 class="p6-title">Helwan<br/><span>University</span><br/>Redesign</h2>
+      <p class="p6-desc">A modern redesign concept for one of Egypt's oldest institutions — balancing heritage, academic authority, and contemporary clarity in a single mark.</p>
+      <div class="p6-specs">
+        <div class="p6-spec">
+          <label>Discipline</label>
+          <span>Logo Design</span>
+        </div>
+        <div class="p6-spec">
+          <label>Style</label>
+          <span>Modern Minimal</span>
+        </div>
+        <div class="p6-spec">
+          <label>Scope</label>
+          <span>Brand Identity</span>
+        </div>
+        <div class="p6-spec">
+          <label>Year</label>
+          <span>2024</span>
+        </div>
+      </div>
+      <a href="https://www.behance.net/gallery/232092367/Helwan-University-Logo-Modern-Redesign-Concept" target="_blank" style="display:inline-flex;align-items:center;gap:12px;color:#1e3a8a;text-decoration:none;font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;border-bottom:1px solid rgba(30,58,138,.3);padding-bottom:8px;">View Case Study →</a>
+    </div>
+    <div class="p6-img reveal-right">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/3491d5232092367.Y3JvcCwyNTQ0LDE5OTAsNjIzLDA.png" alt="Helwan University Logo"/>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 7: LOCAL BRAND FARAH ===== -->
+<section id="p7">
+  <div class="p7-bg-shape"></div>
+  <div class="p7-inner">
+    <div class="p7-content reveal-left">
+      <div class="section-intro visible" style="color:#c06c42">
+        <span class="section-num">07 / 10</span>
+        <div class="section-divider"></div>
+        <span class="section-cat">Local Brand · Identity</span>
+      </div>
+      <p class="p7-label">Egyptian Brand Identity</p>
+      <h2 class="p7-title">
+        Local Brand
+        <span class="p7-arabic">فرح</span>
+      </h2>
+      <p class="p7-desc">A warm, authentic brand identity rooted in Egyptian culture and craftsmanship. The visual language speaks of joy, community, and the spirit of local pride.</p>
+      <div class="p7-services">
+        <span class="p7-service">Brand Identity</span>
+        <span class="p7-service">Typography</span>
+        <span class="p7-service">Color Systems</span>
+        <span class="p7-service">Local Culture</span>
+      </div>
+      <a href="https://www.behance.net/gallery/232092167/local-brand-" target="_blank" style="display:inline-flex;align-items:center;gap:12px;color:#c06c42;text-decoration:none;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;border-bottom:1px solid rgba(192,108,66,.3);padding-bottom:8px;">View Identity →</a>
+    </div>
+    <div class="p7-img-col reveal-right">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/4875e2232092167.Y3JvcCwyNDgwLDE5MzksMCwyNzA.jpg" alt="Local Brand Farah"/>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 8: PERFUMES AL ASEEL ===== -->
+<section id="p8">
+  <div class="p8-particles" id="particles"></div>
+  <div class="p8-left reveal-left">
+    <div class="p8-glow"></div>
+    <img src="https://mir-s3-cdn-cf.behance.net/projects/404/ae9078232091871.Y3JvcCwyNDgxLDE5NDAsMCwyNzA.png" alt="Local Brand Perfumes Al Aseel"/>
+  </div>
+  <div class="p8-right reveal-right">
+    <div class="p8-ornament"></div>
+    <p class="p8-label">Luxury Perfume Brand</p>
+    <h2 class="p8-title">Local Brand</h2>
+    <span class="p8-arabic">الأصيـل</span>
+    <p class="p8-desc">An oud-inspired luxury fragrance brand that draws from the deep roots of Arabian scent culture. The visual identity evokes rarity, depth, and timeless elegance.</p>
+    <div class="p8-divider"></div>
+    <a href="https://www.behance.net/gallery/232091871/Local-Brand-Perfumes-" target="_blank" class="p8-cta">
+      <div class="p8-cta-line"></div>
+      Explore the Essence
+    </a>
+  </div>
+</section>
+
+<!-- ===== PROJECT 9: OLD ARABIC NOVEL ===== -->
+<section id="p9">
+  <div class="p9-bg"></div>
+  <div class="p9-left reveal-left">
+    <div class="section-intro visible" style="color:#722f37">
+      <span class="section-num">09 / 10</span>
+      <div class="section-divider"></div>
+      <span class="section-cat">Book Design · Editorial</span>
+    </div>
+    <p class="p9-chapter">Chapter IX — The Cover That Speaks</p>
+    <h2 class="p9-title">Old Arabic<br/><em>Novel Cover</em></h2>
+    <blockquote class="p9-quote">"A cover is not a wrapper — it is a promise, a whisper, a door."</blockquote>
+    <p class="p9-desc">A reverent tribute to the golden era of Arabic literature. Hand-crafted typographic composition, aged textures, and ornamental details that transport the reader before they read a single word.</p>
+    <a href="https://www.behance.net/gallery/232091601/Old-Arabic-novel-cover" target="_blank" style="display:inline-flex;align-items:center;gap:12px;color:#722f37;text-decoration:none;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;border-bottom:1px solid rgba(114,47,55,.3);padding-bottom:8px;">Read the Story →</a>
+  </div>
+  <div class="p9-right reveal-right">
+    <img src="https://mir-s3-cdn-cf.behance.net/projects/404/704ab2232091601.Y3JvcCwxMjk2LDEwMTMsMCwzMg.jpg" alt="Old Arabic Novel Cover"/>
+    <p class="p9-caption">Crafted with reverence for the Arabic literary heritage · Cairo, 2024</p>
+  </div>
+</section>
+
+<!-- ===== PROJECT 10: VODAFONE CAMPAIGN ===== -->
+<section id="p10">
+  <div class="p10-bg-block"></div>
+  <div class="p10-inner">
+    <div class="p10-left reveal-left">
+      <div class="p10-big-r">V</div>
+      <div class="section-intro visible" style="color:rgba(255,255,255,.5)">
+        <span class="section-num">10 / 10</span>
+        <div class="section-divider"></div>
+        <span class="section-cat">Campaign · Visual Design</span>
+      </div>
+      <p class="p10-label">VODAFONE EGYPT</p>
+      <h2 class="p10-title">Signal.<br/>Bold.<br/>Loud.</h2>
+      <p class="p10-desc">A high-energy campaign design for one of the world's most iconic telecom brands. Bold kinetic layouts, unapologetic red, and messaging that cuts through the noise.</p>
+      <a href="https://www.behance.net/gallery/232091173/Vodafone-campaign" target="_blank" class="p10-btn">View Campaign</a>
+    </div>
+    <div class="p10-right reveal-right">
+      <div class="p10-kinetic"></div>
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/9c7930232091173.Y3JvcCw5ODEsNzY4LDQyMiww.jpg" alt="Vodafone Campaign"/>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-bg"></div>
+  <div class="about-num">7+</div>
+  <div class="about-inner">
+    <div class="reveal-left">
+      <p class="about-label">About the Creator</p>
+      <h2 class="about-title">
+        I design<br/>
+        <em>worlds</em><br/>
+        from words.
+      </h2>
+      <div class="about-line"></div>
+    </div>
+    <div class="reveal-right">
+      <p class="about-text">I'm <strong>Mohamed Mostafa Taha</strong> — a multidisciplinary creative designer and digital artist based in <strong>Heliopolis, Cairo</strong>. I go by <strong>Rish Mostafa</strong>.</p>
+      <p class="about-text">My work lives at the intersection of <strong>visual storytelling, brand identity, and digital art</strong>. Whether I'm crafting a luxury perfume brand, designing a pop-art comic series, or reimagining a university's visual identity — I bring full creative conviction to every project.</p>
+      <p class="about-text">I specialize in <strong>logo design, branding, digital illustration, and creative campaign design</strong> — always with a distinctly Egyptian creative perspective rooted in culture, story, and emotion.</p>
+      <div class="about-skills">
+        <span class="about-skill">Logo Design</span>
+        <span class="about-skill">Brand Identity</span>
+        <span class="about-skill">Digital Illustration</span>
+        <span class="about-skill">Editorial Design</span>
+        <span class="about-skill">Comics &amp; Storytelling</span>
+        <span class="about-skill">Campaign Design</span>
+        <span class="about-skill">Typography</span>
+        <span class="about-skill">Art Direction</span>
+      </div>
+      <p style="font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.3);text-transform:uppercase">Available for Freelance &amp; Full-Time · Cairo, Egypt</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="contact-inner">
+    <p class="contact-label">Get In Touch</p>
+    <h2 class="contact-title">Let's<br/>Create</h2>
+    <p class="contact-sub">Have a project in mind? Let's make something unforgettable.</p>
+    <div class="contact-ctas">
+      <a href="tel:01220055673" class="cta-primary">Call Me: +20 122 005 5673</a>
+      <a href="https://www.behance.net/rishmostafa" target="_blank" class="cta-secondary">View Behance</a>
+    </div>
+    <div class="contact-info">
+      <div class="contact-item">
+        <label>Phone</label>
+        <span>+20 122 005 5673</span>
+      </div>
+      <div class="contact-item">
+        <label>Location</label>
+        <span>Heliopolis, Cairo, Egypt</span>
+      </div>
+      <div class="contact-item">
+        <label>Status</label>
+        <span>Available for Work ✦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RISH MOSTAFA ×</div>
+  <p class="footer-copy">© 2024 Mohamed Mostafa Taha. All rights reserved.</p>
+  <div class="footer-socials">
+    <a href="https://www.behance.net/rishmostafa" target="_blank">Behance</a>
+    <a href="tel:01220055673">+20 122 005 5673</a>
+  </div>
+</footer>
+
+<script>
+// ===== CUSTOM CURSOR =====
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursor-follower');
+let mx = 0, my = 0, fx = 0, fy = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animFollower() {
+  fx += (mx - fx) * .12;
+  fy += (my - fy) * .12;
+  follower.style.left = fx + 'px';
+  follower.style.top = fy + 'px';
+  requestAnimationFrame(animFollower);
+}
+animFollower();
+document.querySelectorAll('a,button,.p2-btn,.p10-btn,.cta-primary,.cta-secondary').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    follower.style.width = '60px'; follower.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    follower.style.width = '40px'; follower.style.height = '40px';
+  });
+});
+
+// ===== NAVBAR SCROLL =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.section-intro');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// ===== MOBILE MENU =====
+const ham = document.getElementById('ham');
+const mobileMenu = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+// ===== GOLD PARTICLES (p8) =====
+const pc = document.getElementById('particles');
+if(pc) {
+  for(let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'p8-particle';
+    const x = Math.random() * 100, y = Math.random() * 100;
+    const d = 5 + Math.random() * 8;
+    p.style.cssText = `--x:${x}%;--y:${y}%;--d:${d}s;animation-delay:${Math.random()*d}s`;
+    pc.appendChild(p);
+  }
+}
+
+// ===== PARALLAX HERO ORB =====
+document.addEventListener('mousemove', e => {
+  const orb = document.querySelector('.hero-orb');
+  if(!orb) return;
+  const x = (e.clientX / window.innerWidth - .5) * 40;
+  const y = (e.clientY / window.innerHeight - .5) * 40;
+  orb.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+});
+
+// ===== SMOOTH ANCHOR SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) { e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+</script>
+</body>
+</html>
